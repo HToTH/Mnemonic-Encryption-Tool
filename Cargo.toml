@@ -1,0 +1,18 @@
+[package]
+name = "mnemonic"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.33"
+egui = "0.33"
+bip39 = { version = "2.2", features = ["chinese-simplified"] }
+argon2 = "0.5"
+chacha20 = "0.10"
+
+[profile.release]
+opt-level = "z"       # optimize for minimum size
+lto = true            # link-time optimization, removes dead code across crates
+codegen-units = 1     # single unit allows better cross-function optimization
+panic = "abort"       # remove stack-unwinding machinery
+strip = true          # strip all symbols
